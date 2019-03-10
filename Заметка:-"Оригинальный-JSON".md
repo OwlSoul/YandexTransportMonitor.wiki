@@ -870,3 +870,27 @@ https://yandex.ru/maps/api/masstransit/getStopInfo?ajax=1&csrfToken=64b020c9f2f2
   }
 }
 ```
+
+Запрос использует механизм CSRF-токенов для защиты, что делает невозможным просто так получить эти данные, например через cUrl. Можно попробовать выполнить cUrl с сохранением Cookies, пройдя просто по адресу https://yandex.ru/maps, и "вычленить" CRSF-токен, который уже потом использовать для получения "Оригинального JSON":
+
+Получаем и сохраняем первую страничку (пользователь "зашел" на Яндекс).
+```
+curl -L --cookie-jar cookies.txt https://yandex.ru/maps > output.txt
+```
+
+Вытаскиваем CSRF-токен, [парся HTML с̶̯͖͕͙̟̳ ̥͕̤п҉͎о͢м͓̠о͏̠̯̙щ̛̖ь̟̮̯̪̀ю͉̪͕̜͜ ̲͖̭̳̙R̝̩̭e̺g̰̺̺̭͕E̯̺͢x̞̞̦̳p̙͉̭](https://stackoverflow.com/questions/1732348/regex-match-open-tags-except-xhtml-self-contained-tags):
+```
+cat output.txt  | grep -o -P "(?<=\"csrfToken\":\").*?(?=\",)"
+```
+CSRF-токен будет выглядеть как-то так, они одноразовые:
+`7aa53abc9389809a8c2737d41dbf71ffa01a62be:1552242236909`
+
+Теперь попробуем получить "Оригинальный JSON":
+
+```
+curl -b cookies.txt "https://yandex.ru/maps/api/masstransit/getStopInfo?ajax=1&csrfToken=7aa53abc9389809a8c2737d41dbf71ffa01a62be:1552242236909&id=stop__9647487&lang=ru&locale=ru_RU&mode=prognosis&sessionId=1552240160531_146625&uri=ymapsbm1%3A%2F%2Ftransit%2Fstop%3Fid%3Dstop__9647487" > original.json
+```
+
+В целом это работает, пару раз. Потом подобный подход нарывается на "бан", и Яндекс начинает показывать CAPTCHA.
+
+**Идея**: попробовать использовать Selenium и заставить Chromium выполнить этот запрос, вытащив его из своего кэша после клика на остановку (или вообще без него).
