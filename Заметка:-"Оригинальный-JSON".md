@@ -925,7 +925,7 @@ cat output.txt  | grep -o -P "(?<=\"csrfToken\":\").*?(?=\",)"
 CSRF-токен будет выглядеть как-то так, они одноразовые:
 `7aa53abc9389809a8c2737d41dbf71ffa01a62be:1552242236909`
 
-3. Теперь попробуем получить "Оригинальный JSON", подставив полученный токен после csrfToken=:
+3. Теперь попробуем получить "Оригинальный JSON", подставив полученный токен после "csrfToken=":
 
 ```
 curl -b cookies.txt "https://yandex.ru/maps/api/masstransit/getStopInfo?ajax=1&csrfToken=7aa53abc9389809a8c2737d41dbf71ffa01a62be:1552242236909&id=stop__9647487&lang=ru&locale=ru_RU&mode=prognosis&sessionId=1552240160531_146625&uri=ymapsbm1%3A%2F%2Ftransit%2Fstop%3Fid%3Dstop__9647487" > original.json
