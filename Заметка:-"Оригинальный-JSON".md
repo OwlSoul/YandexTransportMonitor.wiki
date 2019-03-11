@@ -24,7 +24,7 @@ https://yandex.ru/maps/api/masstransit/getStopInfo?ajax=1&csrfToken=64b020c9f2f2
 
 
 <details>
-<summary>**Нажать вот сюда чтобы увидеть большой и очень толстый JSON**</summary>
+<summary><b>Нажать вот сюда чтобы увидеть большой и очень толстый JSON</b></summary>
 
 ```
 {
@@ -876,10 +876,9 @@ https://yandex.ru/maps/api/masstransit/getStopInfo?ajax=1&csrfToken=64b020c9f2f2
 ```
 
 **!!! А НУ ПРЕКРАТИ СКРОЛЛИТЬ СТРАНИЦУ !!!**
-
 </details>
 
-
+----
 По сути это ответ от метода getStopInfo "masstransit API", который у Яндекса недоступен сторонним разработчикам. Что особенно приятно, он не требует географических координат остановки и оперирует по сути одним лишь *stopId*.
 
 Данные о прогнозе прибытия можно увидеть вот в этой части:
