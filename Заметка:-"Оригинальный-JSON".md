@@ -25,6 +25,7 @@ https://yandex.ru/maps/api/masstransit/getStopInfo?ajax=1&csrfToken=64b020c9f2f2
 
 <details>
 <summary> ** Нажать вот сюда чтобы увидеть большой и толстый JSON** </summary>
+
 ```
 {
   "data": {
