@@ -9,6 +9,7 @@
 <details>
 <summary><b>Нажать вот сюда чтобы увидеть большой и очень толстый JSON</b></summary>
 
+```
 {
   "data": {
     "vehicles": [
@@ -2394,6 +2395,7 @@
     }
   }
 }
+```
 
 ** STOP RIGHT HERE!**
 
